@@ -1,0 +1,15 @@
+[
+  {
+    "name": "demo",
+    "mobile": "1234567890",
+    "passwordHash": "04871ab1b6f5f99338fda9327c4a48e9:7cea04cbef1b9f001252ad60313cc452c08214001501dd223cf4575b5c7e1acf28cb56a3e77e6548e948b1fc0d5ad12a257a625e07a7f49982fe241ba2c67864",
+    "createdAt": "2026-12-08T05:16:04.498Z"
+  },
+  {
+    "name": "rax",
+    "mobile": "0000000000",
+    "plainPassword": "rax10",
+    "passwordHash": "fc1259dd2ceec1678fd6fdd067f44223:94a8c94eb72432ba3c948eda7b2cab3a66d3a9e44d9f978c4cf4e24ae714f89c00a853c2405335af49ef901b88f7f2b25ba28b47db453a57c34054d85f0020af",
+    "createdAt": "2026-12-08T05:47:51.295Z"
+  }
+]

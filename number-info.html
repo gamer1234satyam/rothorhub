@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RATHORE HUB — Number Info Pro</title>
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #050214;
+            --glass: rgba(255, 255, 255, 0.07);
+            --border: rgba(0, 229, 255, 0.25);
+            --cyan: #00E5FF;
+            --mint: #00FFAA;
+            --ivory: #E8F4FF;
+            --dim: rgba(232, 244, 255, 0.65);
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.22), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.28), transparent 45%),
+                        var(--bg);
+            color: var(--ivory);
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem; color: var(--cyan); text-decoration: none; }
+        .logo img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cyan); }
+        .back-btn { padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); color: var(--ivory); text-decoration: none; font-size: 0.8rem; font-weight: 700; }
+        .layout { max-width: 780px; margin: 0 auto; padding: 2rem 1.2rem; }
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+            backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 22px;
+            padding: 1.6rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+            animation: fadeUp 0.45s ease both;
+        }
+        .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        input {
+            flex: 1; min-width: 210px; padding: 13px 16px; border-radius: 14px;
+            border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+            color: var(--ivory); font-size: 0.96rem; outline: none;
+        }
+        input:focus { border-color: var(--cyan); box-shadow: 0 0 16px rgba(0,229,255,0.2); }
+        button {
+            padding: 13px 24px; border: none; border-radius: 14px;
+            background: linear-gradient(90deg, var(--cyan), var(--mint));
+            color: #050214; font-weight: 900; cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        button:hover:not(:disabled) { transform: translateY(-2px); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .card-head {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .sec-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: var(--mint); }
+        .kv-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.88rem; }
+        .kv-row:last-of-type { border-bottom: none; }
+        .kv-k { color: var(--cyan); font-weight: 700; flex-shrink: 0; }
+        .kv-v { color: var(--ivory); text-align: right; word-break: break-word; }
+        .dev-footer {
+            margin-top: 14px; padding-top: 10px;
+            border-top: 1px solid rgba(0,229,255,0.18);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+            font-size: 0.8rem; color: var(--dim);
+        }
+        .dev-link {
+            color: var(--mint); font-weight: 800; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="/dashboard" class="logo"><img src="./logo.jpg" alt="RH"> NUMBER INFO PRO</a>
+    <a href="/dashboard" class="back-btn">← Dashboard</a>
+</header>
+
+<div class="layout">
+    <div class="card">
+        <div class="search-row">
+            <input id="numInput" type="tel" placeholder="Enter Mobile Number (e.g. 919950076249)" maxlength="15" onkeydown="if(event.key==='Enter') lookupNumber()">
+            <button id="searchBtn" onclick="lookupNumber()"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </div>
+    <div id="results"></div>
+</div>
+
+<script>
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function lookupNumber() {
+    const num = document.getElementById('numInput').value.trim();
+    const out = document.getElementById('results');
+    const btn = document.getElementById('searchBtn');
+    if (!num) return;
+    btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+    out.innerHTML = '<div class="card">Fetching details...</div>';
+    try {
+        const res = await fetch('/api/number-info?search=' + encodeURIComponent(num));
+        const data = await res.json();
+        if (!data.Data) {
+            out.innerHTML = `<div class="card" style="color:#ff8fa3;">❌ ${esc(data.message || 'No data found')}<div class="dev-footer"><span>Developer: <strong style="color:var(--cyan);">ANIKET SAROJ</strong></span><a class="dev-link" href="https://t.me/cyberrax" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> https://t.me/cyberrax</a></div></div>`;
+            return;
+        }
+        let html = '';
+        for (const [section, obj] of Object.entries(data.Data)) {
+            const details = obj && Array.isArray(obj.Details) ? obj.Details : [];
+            details.forEach((item, idx) => {
+                html += `<div class="card"><div class="card-head"><span class="sec-title">${esc(section)} #${idx + 1}</span><span style="font-size:0.75rem;color:var(--dim);">${esc(data.Timestamp || '')}</span></div>`;
+                for (const [k, v] of Object.entries(item)) {
+                    html += `<div class="kv-row"><span class="kv-k">${esc(k)}</span><span class="kv-v">${esc(v)}</span></div>`;
+                }
+                html += `<div class="dev-footer"><span>Developer: <strong style="color:var(--cyan);">ANIKET SAROJ</strong></span><a class="dev-link" href="https://t.me/cyberrax" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> https://t.me/cyberrax</a></div></div>`;
+            });
+        }
+        out.innerHTML = html || '<div class="card">No details found.</div>';
+    } catch (e) {
+        out.innerHTML = `<div class="card" style="color:#ff8fa3;">❌ Error: ${esc(e.message)}</div>`;
+    } finally {
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-search"></i> Search';
+    }
+}
+</script>
+</body>
+</html>

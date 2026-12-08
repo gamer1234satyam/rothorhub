@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RATHORE HUB — Wallet &amp; Add Money</title>
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #050214;
+            --glass: rgba(255, 255, 255, 0.07);
+            --border: rgba(0, 229, 255, 0.25);
+            --cyan: #00E5FF;
+            --mint: #00FFAA;
+            --ivory: #E8F4FF;
+            --dim: rgba(232, 244, 255, 0.65);
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.2), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.28), transparent 45%),
+                        var(--bg);
+            color: var(--ivory);
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem; color: var(--cyan); text-decoration: none; }
+        .logo img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cyan); }
+        .back-btn { padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); color: var(--ivory); text-decoration: none; font-size: 0.8rem; font-weight: 700; }
+        .layout { max-width: 900px; margin: 0 auto; padding: 2rem 1.2rem; display: grid; gap: 20px; }
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03));
+            backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 22px;
+            padding: 1.6rem;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.22);
+        }
+        .bal-val { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 900; color: var(--mint); margin-top: 6px; }
+        .amt-grid { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+        .amt-chip {
+            padding: 9px 16px; border-radius: 12px; border: 1px solid var(--border);
+            background: var(--glass); color: var(--ivory); font-weight: 800; cursor: pointer;
+        }
+        .amt-chip:hover { border-color: var(--cyan); background: rgba(0,229,255,0.14); }
+        input, select {
+            width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.06); color: var(--ivory); font-size: 0.95rem; outline: none; margin-bottom: 12px;
+        }
+        select option { background: #0d0025; color: #fff; }
+        .btn-primary {
+            width: 100%; padding: 13px; border: none; border-radius: 12px;
+            background: linear-gradient(90deg, var(--cyan), var(--mint));
+            color: #050214; font-weight: 900; font-size: 1rem; cursor: pointer;
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 520px; }
+        th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 0.86rem; }
+        th { color: var(--cyan); font-size: 0.75rem; text-transform: uppercase; }
+        .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+        .b-success { background: rgba(0,255,170,0.16); color: var(--mint); }
+        .b-pending { background: rgba(250,204,21,0.16); color: #fde047; }
+        .b-failed { background: rgba(255,77,109,0.16); color: #ff6b81; }
+    </style>
+</head>
+<body>
+<header>
+    <a href="/dashboard" class="logo"><img src="./logo.jpg" alt="RH"> WALLET &amp; ADD MONEY</a>
+    <a href="/dashboard" class="back-btn">← Dashboard</a>
+</header>
+
+<div class="layout">
+    <div class="card">
+        <div style="font-size:0.8rem;color:var(--dim);text-transform:uppercase;letter-spacing:1px;">Current Wallet Balance</div>
+        <div class="bal-val" id="walletBal">₹0</div>
+        <div style="font-size:0.8rem;color:var(--dim);margin-top:6px;">All payments are verified server-side before crediting.</div>
+    </div>
+
+    <div class="card">
+        <h2 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;color:var(--cyan);margin-bottom:10px;">Add Money Request</h2>
+        <div id="txMsg" style="display:none;padding:10px 12px;border-radius:10px;font-size:0.85rem;margin-bottom:12px;"></div>
+        <div class="amt-grid">
+            <button class="amt-chip" onclick="setAmt(100)">+ ₹100</button>
+            <button class="amt-chip" onclick="setAmt(500)">+ ₹500</button>
+            <button class="amt-chip" onclick="setAmt(1000)">+ ₹1000</button>
+            <button class="amt-chip" onclick="setAmt(2000)">+ ₹2000</button>
+        </div>
+        <input id="amtInput" type="number" min="1" placeholder="Enter Amount (₹)">
+        <select id="methodInput">
+            <option value="UPI">UPI / PhonePe / GPay</option>
+            <option value="QR Code">QR Code Scan</option>
+            <option value="Bank Transfer">IMPS / Bank Transfer</option>
+        </select>
+        <input id="refInput" type="text" placeholder="UTR / Transaction Reference ID">
+        <button class="btn-primary" onclick="submitPayment()">Submit Payment Request</button>
+    </div>
+
+    <div class="card" style="overflow-x:auto;">
+        <h2 style="font-family:'Orbitron',sans-serif;font-size:1.05rem;color:var(--cyan);margin-bottom:14px;">Transaction History</h2>
+        <table>
+            <thead>
+                <tr><th>TX ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Receipt</th></tr>
+            </thead>
+            <tbody id="txBody"><tr><td colspan="5" style="color:var(--dim);">Loading...</td></tr></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+const u = JSON.parse(localStorage.getItem('rh_user') || '{}');
+function setAmt(v) { document.getElementById('amtInput').value = v; }
+
+async function loadWallet() {
+    if (!u.mobile) return;
+    try {
+        const res = await fetch('/api/user/profile?mobile=' + encodeURIComponent(u.mobile));
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById('walletBal').textContent = '₹' + (data.user.walletBalance || 0);
+        const tbody = document.getElementById('txBody');
+        if (!data.transactions || !data.transactions.length) {
+            tbody.innerHTML = '<tr><td colspan="5" style="color:var(--dim);">No transactions yet.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = data.transactions.map(t => `
+            <tr>
+                <td>${t.id}</td>
+                <td style="font-weight:800;color:var(--mint);">₹${t.amount}</td>
+                <td>${t.method || '-'}</td>
+                <td><span class="badge b-${t.status}">${t.status.toUpperCase()}</span></td>
+                <td><button onclick='downloadReceipt(${JSON.stringify(t)})' style="padding:4px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--cyan);cursor:pointer;font-size:0.75rem;">Download</button></td>
+            </tr>
+        `).join('');
+    } catch {}
+}
+
+async function submitPayment() {
+    const amount = document.getElementById('amtInput').value;
+    const method = document.getElementById('methodInput').value;
+    const referenceId = document.getElementById('refInput').value.trim();
+    const msg = document.getElementById('txMsg');
+    const res = await fetch('/api/wallet/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ mobile: u.mobile, amount, method, referenceId })
+    });
+    const data = await res.json();
+    msg.textContent = data.message || 'Done';
+    msg.style.display = 'block';
+    msg.style.background = res.ok ? 'rgba(0,255,170,0.15)' : 'rgba(255,77,109,0.16)';
+    msg.style.color = res.ok ? '#00FFAA' : '#FF4D6D';
+    if (res.ok) {
+        document.getElementById('amtInput').value = '';
+        document.getElementById('refInput').value = '';
+        loadWallet();
+    }
+}
+
+function downloadReceipt(tx) {
+    const text = `RATHORE HUB — TRANSACTION RECEIPT\nTX ID: ${tx.id}\nMobile: ${tx.mobile}\nAmount: Rs. ${tx.amount}\nMethod: ${tx.method}\nRef: ${tx.referenceId || '-'}\nStatus: ${tx.status}\nDate: ${tx.createdAt}\n`;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${tx.id}.txt`;
+    a.click();
+}
+
+loadWallet();
+</script>
+</body>
+</html>

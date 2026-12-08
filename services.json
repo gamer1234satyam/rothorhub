@@ -1,0 +1,46 @@
+[
+  {
+    "id": "exam-bot2",
+    "name": "WITHOUT PHOTO LL EXAM PASS IN 3 MINUT",
+    "category": "LL Exam",
+    "price": 4,
+    "route": "/exam-bot2",
+    "icon": "fa-id-card",
+    "status": "active",
+    "tier": "standard",
+    "description": "Auto-fetch photo from Sarathi & pass LL exam in 3 minutes."
+  },
+  {
+    "id": "exam-bot",
+    "name": "LL EXAM PASS IN 3 MINUT",
+    "category": "LL Exam",
+    "price": 3,
+    "route": "/exam-bot",
+    "icon": "fa-file-alt",
+    "status": "active",
+    "tier": "standard",
+    "description": "Pass LL exam with custom cropped photo upload."
+  },
+  {
+    "id": "number-info",
+    "name": "NUMBER INFO",
+    "category": "OSINT",
+    "price": 3,
+    "route": "/number-info",
+    "icon": "fa-search",
+    "status": "active",
+    "tier": "vip",
+    "description": "Instant mobile number intelligence & region lookup."
+  },
+  {
+    "id": "vehicle-info",
+    "name": "VEHICLE INFO + OWNER NUMBER",
+    "category": "Vehicle",
+    "price": 4,
+    "route": "/vehicle-info",
+    "icon": "fa-car",
+    "status": "active",
+    "tier": "premium",
+    "description": "RC details, owner name, and linked contact lookup."
+  }
+]

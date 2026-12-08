@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KABIR ONLINE WORK</title>
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <script disable-devtool-auto src="https://cdn.jsdelivr.net/npm/disable-devtool"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #08001A;
+            --navy-card: #0D0025;
+            --navy-light: #1A0040;
+            --saffron: #00E5FF;
+            --saffron-dim: rgba(0,229,255,0.12);
+            --ivory: #E8F4FF;
+            --ivory-dim: rgba(232,244,255,0.55);
+            --coral: #FF4D6D;
+            --green: #00FFAA;
+            --border: rgba(0,229,255,0.2);
+        }
+
+        /* ─── VIDEO BACKGROUND ─── */
+        #bgVideo {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(8, 0, 26, 0.45);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body {
+            background: transparent;
+            min-height: 100vh;
+            display: flex;
+            font-family: 'Nunito', sans-serif;
+            color: var(--ivory);
+            overflow-x: hidden;
+        }
+
+        /* ─── LEFT PANEL ─── */
+        .left-panel {
+            width: 42%;
+            min-height: 100vh;
+            background: rgba(8, 0, 26, 0.15);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 50px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border-right: 1px solid rgba(0,229,255,0.12);
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 28px,
+                    rgba(0,229,255,0.04) 28px,
+                    rgba(0,229,255,0.04) 29px
+                );
+            pointer-events: none;
+        }
+
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            right: -80px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(0,229,255,0.18) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--saffron);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: #08001A;
+            margin-bottom: 32px;
+            font-weight: 900;
+        }
+
+        .brand h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.5px;
+            color: var(--ivory);
+            margin-bottom: 16px;
+        }
+
+        .brand h1 span { color: var(--saffron); }
+
+        .brand p {
+            color: var(--ivory-dim);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 280px;
+            margin-bottom: 48px;
+        }
+
+        .features {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--ivory-dim);
+            font-size: 0.92rem;
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--saffron);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .version-tag {
+            position: absolute;
+            bottom: 32px;
+            left: 50px;
+            font-size: 0.78rem;
+            color: rgba(232,244,255,0.25);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        /* ─── RIGHT PANEL ─── */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 32px;
+            position: relative;
+        }
+
+        .form-shell {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(8, 0, 26, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,229,255,0.2);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.2);
+        }
+
+        /* ─── PROGRESS BAR ─── */
+        .progress-track {
+            height: 2px;
+            background: rgba(0,229,255,0.12);
+            border-radius: 2px;
+            margin-bottom: 40px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--saffron);
+            border-radius: 2px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        /* ─── TABS ─── */
+        .tab-row {
+            display: flex;
+            gap: 0;
+            margin-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--ivory-dim);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 12px 24px 14px;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.25s;
+        }
+
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--saffron);
+            transition: width 0.3s ease;
+        }
+
+        .tab-btn.active { color: var(--saffron); }
+        .tab-btn.active::after { width: 100%; }
+
+        /* ─── SCREEN HEADING ─── */
+        .screen-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--ivory);
+        }
+
+        .screen-sub {
+            color: var(--ivory-dim);
+            font-size: 0.88rem;
+            margin-bottom: 32px;
+        }
+
+        /* ─── FORM FIELDS ─── */
+        .field { margin-bottom: 20px; }
+
+        .field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(232,244,255,0.5);
+            margin-bottom: 8px;
+        }
+
+        .field-wrap { position: relative; }
+
+        .field-wrap i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(0,229,255,0.4);
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .field-input {
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(0,229,255,0.25);
+            border-radius: 10px;
+            padding: 14px 16px 14px 42px;
+            color: var(--ivory);
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            outline: none;
+        }
+
+        .field-input::placeholder { color: rgba(232,244,255,0.2); }
+
+        .field-input:focus {
+            border-color: var(--saffron);
+            background: rgba(0,229,255,0.1);
+            box-shadow: 0 0 0 3px rgba(0,229,255,0.08);
+        }
+
+        .field-input:focus + i,
+        .field-wrap:focus-within i { color: var(--saffron); }
+
+        .field-input.is-error {
+            border-color: var(--coral);
+            animation: shake 0.45s ease both;
+        }
+
+        .field-input.is-ok { border-color: var(--green); }
+
+        @keyframes shake {
+            10%,90% { transform: translateX(-1px); }
+            20%,80% { transform: translateX(2px); }
+            30%,50%,70% { transform: translateX(-3px); }
+            40%,60% { transform: translateX(3px); }
+        }
+
+        .field-err {
+            display: none;
+            color: var(--coral);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            padding-left: 4px;
+        }
+
+        .field-err.show { display: block; animation: fadeSlide 0.2s ease; }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── STRENGTH ─── */
+        .strength-bar {
+            height: 3px;
+            background: rgba(0,229,255,0.1);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 2px;
+            transition: width 0.4s ease, background 0.4s ease;
+        }
+        .strength-label {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            color: rgba(232,244,255,0.35);
+        }
+
+        /* ─── CHECKBOX ─── */
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .check-box {
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s;
+        }
+
+        .check-box.checked {
+            background: var(--saffron);
+            border-color: var(--saffron);
+        }
+
+        .check-box.checked::after {
+            content: '✓';
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .check-row span {
+            font-size: 0.82rem;
+            color: var(--ivory-dim);
+            line-height: 1.6;
+        }
+
+        .check-row a { color: var(--saffron); text-decoration: none; }
+
+        /* ─── BUTTONS ─── */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--saffron);
+            color: #08001A;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background: #33EEFF;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,229,255,0.3);
+        }
+
+        .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ─── FLASH MESSAGE ─── */
+        .flash {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+            border-left: 3px solid;
+        }
+
+        .flash.show { display: block; animation: fadeSlide 0.25s ease; }
+        .flash.ok  { background: rgba(0,214,143,0.08); border-color: var(--green); color: var(--green); }
+        .flash.err { background: rgba(255,77,109,0.08); border-color: var(--coral); color: var(--coral); }
+
+        /* ─── SPINNER ─── */
+        .spin {
+            width: 16px; height: 16px;
+            border: 2px solid rgba(8,0,26,0.3);
+            border-top-color: #08001A;
+            border-radius: 50%;
+            animation: sp 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes sp { to { transform: rotate(360deg); } }
+
+        /* ─── SUCCESS SCREEN ─── */
+        .success-screen {
+            text-align: center;
+            padding: 20px 0 10px;
+        }
+
+        .success-ring {
+            width: 64px; height: 64px;
+            border: 3px solid var(--green);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: var(--green);
+            animation: pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            from { transform: scale(0); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+
+        .success-screen h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--green);
+            margin-bottom: 8px;
+        }
+
+        .success-screen p { color: var(--ivory-dim); font-size: 0.9rem; }
+
+        /* ─── LOADING SCREEN ─── */
+        .loading-screen {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .big-spin {
+            width: 40px; height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--saffron);
+            border-radius: 50%;
+            animation: sp 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loading-screen p { color: var(--ivory-dim); font-size: 0.9rem; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+
+            .left-panel {
+                width: 100%;
+                min-height: auto;
+                padding: 32px 24px 28px;
+            }
+
+            .left-panel::after { display: none; }
+            .brand h1 { font-size: 2.2rem; }
+            .brand p { margin-bottom: 20px; }
+            .features { display: none; }
+            .version-tag { display: none; }
+
+            .right-panel { padding: 32px 20px 40px; align-items: flex-start; }
+
+            .form-shell {
+                max-width: 100%;
+                padding: 24px 20px;
+            }
+        }
+
+        /* ─── ANIMATED TEXT INTERFACE ─── */
+        @keyframes fadeSlideUp {
+            0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(0, 255, 170, 0.25); }
+            50% { box-shadow: 0 0 24px rgba(0, 255, 170, 0.55); }
+        }
+
+        .brand h1, .brand p, .feature-item {
+            animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .brand p { animation-delay: 0.12s; }
+        .feature-item:nth-child(1) { animation-delay: 0.2s; }
+        .feature-item:nth-child(2) { animation-delay: 0.3s; }
+        .feature-item:nth-child(3) { animation-delay: 0.4s; }
+
+        .screen-heading {
+            animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .screen-sub {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+        }
+        .tab-row, .field, .btn-submit, .check-row {
+            animation: fadeSlideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+        }
+
+        .rathore-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            background: linear-gradient(90deg, #00E5FF, #00FFAA, #7C3AED, #00E5FF);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 4s ease infinite;
+            filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.35));
+        }
+
+        .wa-pulse {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+        .wa-pulse:hover {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* ─── LIQUID GLASS WATER PRO ─── */
+        .form-shell {
+            background: linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.03)) !important;
+            backdrop-filter: blur(28px) saturate(190%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+            border: 1px solid rgba(0, 229, 255, 0.28) !important;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+            border-radius: 24px !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUND — apna URL yahan daalein -->
+<video id="bgVideo" autoplay muted loop playsinline>
+    <source src="https://automafiles.github.io/crsgov/sgdsdg.mp4" type="video/mp4">
+</video>
+<div class="video-overlay"></div>
+
+<!-- LEFT PANEL -->
+<div class="left-panel">
+    <div class="brand">
+        <img src="./logo.jpg" alt="RATHORE HUB Logo" class="brand-icon" style="width:96px;height:96px;object-fit:cover;padding:0;background:transparent;border:2px solid rgba(0,229,255,0.4);box-shadow:0 0 24px rgba(0,229,255,0.28);">
+        <h1>Jisko apna password chahiye message kare <span></span><br></h1>
+        <p>Next-gen digital services platform. Tez, surakshit aur smart.</p>
+    </div>
+    <div class="features">
+        <div class="feature-item"><div class="feature-dot"></div> </div>
+        <div class="feature-item"><div class="feature-dot"></div> </div>
+        <div class="feature-item"><div class="feature-dot"></div> </div>
+        <div class="feature-item"><div class="feature-dot"></div> </div>
+    </div>
+    <div class="version-tag">v1.0 · 2026</div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+    <div class="form-shell">
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div id="appRoot"></div>
+    </div>
+</div>
+
+<script>
+const API_BASE_URL = window.location.origin;
+const root = document.getElementById('appRoot');
+const progressFill = document.getElementById('progressFill');
+
+function setProgress(pct) {
+    progressFill.style.width = pct + '%';
+}
+
+function isValidEmail(e) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+}
+
+function validatePassword(pw) {
+    const errs = [];
+    if (pw.length < 5) errs.push("kam se kam 5 characters");
+    if (!/[a-z]/.test(pw)) errs.push("ek chhota letter (a-z)");
+    if (!/[A-Z]/.test(pw)) errs.push("ek bada letter (A-Z)");
+    if (!/[0-9]/.test(pw)) errs.push("ek number (0-9)");
+    if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(pw)) errs.push("ek special character");
+    return errs;
+}
+
+function showFieldErr(inputId, errId, msg) {
+    const inp = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (inp) { inp.classList.add('is-error'); inp.classList.remove('is-ok'); }
+    if (err) { err.textContent = '↑ ' + msg; err.classList.add('show'); }
+}
+
+function clearFieldErr(inputId, errId) {
+    const inp = document.getElementById(inputId);
+    const err = document.getElementById(errId);
+    if (inp) { inp.classList.remove('is-error'); inp.classList.add('is-ok'); }
+    if (err) { err.classList.remove('show'); }
+}
+
+function clearAll() {
+    root.querySelectorAll('.field-input').forEach(el => el.classList.remove('is-error','is-ok'));
+    root.querySelectorAll('.field-err').forEach(el => el.classList.remove('show'));
+    root.querySelectorAll('.flash').forEach(el => el.classList.remove('show'));
+}
+
+function showFlash(msg, type) {
+    const el = document.getElementById('flashMsg');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'flash show ' + (type === 'ok' ? 'ok' : 'err');
+    setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+document.addEventListener('DOMContentLoaded', () => { checkSession(); });
+
+async function checkSession() {
+    setProgress(10);
+    root.innerHTML = `
+        <div class="loading-screen">
+            <div class="big-spin"></div>
+            <p>Session check ho rahi hai...</p>
+        </div>`;
+    try {
+        const res = await fetch(`${API_BASE_URL}/login/check-session`, {
+            method: 'POST', headers: {'Content-Type':'application/json'}
+        });
+        const data = await res.json();
+        if (data.valid) {
+            showSuccessScreen('Session verified!', 'Dashboard pe bhej rahe hain...');
+            setProgress(100);
+            setTimeout(() => { window.location.href = '/dashboard'; }, 1500);
+        } else {
+            setProgress(0);
+            showOptions();
+        }
+    } catch {
+        setProgress(0);
+        showOptions();
+    }
+}
+
+function showOptions() {
+    setProgress(0);
+    root.innerHTML = `
+        <div style="text-align:center;margin-bottom:14px;">
+            <img src="./logo.jpg" alt="RATHORE HUB Logo" style="width:92px;height:92px;object-fit:cover;border-radius:16px;border:2px solid rgba(0,229,255,0.45);box-shadow:0 0 22px rgba(0,229,255,0.3);">
+        </div>
+        <div class="screen-heading" style="line-height:1.3;margin-bottom:10px;">
+            <span class="rathore-title">RATHORE HUB</span>
+            <span style="display:block;font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:600;color:var(--ivory);margin-top:4px;letter-spacing:0.3px;">pe aapka swagat hai 🙏</span>
+        </div>
+        <div class="screen-sub">Apne account se login karo</div>
+        <div style="display:flex;gap:12px;margin-top:8px;">
+            <button class="btn-submit" style="background:var(--saffron);" onclick="showLogin()">
+                <i class="fas fa-sign-in-alt"></i> Login Karo
+            </button>
+        </div>
+        <div style="margin-top:32px;padding:20px;background:rgba(255,255,255,0.06);border-radius:12px;border:1px solid var(--border);">
+            <div style="font-size:0.8rem;color:rgba(232,244,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">ID aur Password ke liye</div>
+            <div style="color:var(--ivory-dim);font-size:0.9rem;line-height:1.7;">
+                Owner se contact karo ID aur Password ke liye.<br>
+                WhatsApp pe contact karo:
+                <a href="https://wa.me/917564802573" target="_blank" rel="noopener noreferrer" class="wa-pulse" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;background:rgba(0,255,170,0.14);border:1px solid rgba(0,255,170,0.35);border-radius:10px;color:#00FFAA;text-decoration:none;font-weight:700;">
+                    <i class="fab fa-whatsapp"></i> +91 7564802573
+                </a>
+            </div>
+        </div>`;
+}
+
+function showLogin() {
+    setProgress(20);
+    root.innerHTML = `
+        <div class="screen-heading">Wapas aao</div>
+        <div class="screen-sub">Advanced CSC Hub</div>
+        <div class="flash" id="flashMsg"></div>
+
+        <div class="field">
+            <label class="field-label">Mobile Number</label>
+            <div class="field-wrap">
+                <input type="tel" id="lMobile" class="field-input" placeholder="10-digit number" maxlength="10">
+                <i class="fas fa-phone"></i>
+            </div>
+            <div class="field-err" id="lMobileErr"></div>
+        </div>
+
+        <div class="field">
+            <label class="field-label">Password</label>
+            <div class="field-wrap">
+                <input type="password" id="lPass" class="field-input" placeholder="Apna password">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="field-err" id="lPassErr"></div>
+        </div>
+
+        <div style="text-align:right;margin-bottom:20px;">
+            <a href="#" style="color:var(--saffron);font-size:0.82rem;text-decoration:none;">
+                <i class="fas fa-key"></i> Password bhool gaye?
+            </a>
+        </div>
+
+        <button class="btn-submit" id="loginBtn" onclick="handleLogin()">
+            <i class="fas fa-sign-in-alt"></i> Login Karo
+        </button>
+        <div style="margin-top:18px;padding:14px;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.25);border-radius:10px;text-align:center;font-size:0.85rem;color:var(--ivory-dim);">
+            ID aur Password ke liye owner se WhatsApp pe contact karo:
+            <a href="https://wa.me/917564802573" target="_blank" rel="noopener noreferrer" style="color:#00FFAA;font-weight:700;text-decoration:none;display:inline-block;margin-top:4px;">
+                <i class="fab fa-whatsapp"></i> +91 7564802573
+            </a>
+        </div>
+        <button onclick="showOptions()" style="width:100%;margin-top:12px;background:none;border:none;color:rgba(232,244,255,0.35);cursor:pointer;font-size:0.85rem;padding:10px;">
+            ← Wapas jaao
+        </button>`;
+
+    const mob = document.getElementById('lMobile');
+    const pass = document.getElementById('lPass');
+    mob.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g,'').slice(0,10);
+        clearFieldErr('lMobile','lMobileErr');
+        updateProgress();
+    });
+    pass.addEventListener('input', () => { clearFieldErr('lPass','lPassErr'); updateProgress(); });
+    setTimeout(() => mob.focus(), 100);
+
+    function updateProgress() {
+        const filled = (mob.value.length === 10 ? 1 : 0) + (pass.value.length > 0 ? 1 : 0);
+        setProgress(20 + filled * 30);
+    }
+}
+
+async function handleLogin() {
+    clearAll();
+    let err = false;
+    const mob = document.getElementById('lMobile');
+    const pass = document.getElementById('lPass');
+
+    if (!mob.value || mob.value.length !== 10) {
+        showFieldErr('lMobile','lMobileErr','10 digit ka number zaroori hai');
+        if (!err) { mob.focus(); err = true; }
+    }
+    if (!pass.value) {
+        showFieldErr('lPass','lPassErr','Password dalo');
+        if (!err) { pass.focus(); err = true; }
+    }
+    if (err) return;
+
+    const btn = document.getElementById('loginBtn');
+    btn.innerHTML = '<div class="spin"></div> Login ho raha hai...';
+    btn.disabled = true;
+    setProgress(70);
+
+    try {
+        const res = await fetch('/api/user/login', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body: JSON.stringify({ mobile: mob.value, password: pass.value })
+        });
+        const data = await res.json();
+        if (data.success) {
+            localStorage.setItem('rh_user', JSON.stringify(data.user || {}));
+            setProgress(100);
+            showSuccessScreen('Login ho gaya!', `Swagat hai, ${data.user?.name || 'User'}! Dashboard pe ja rahe hain...`);
+            setTimeout(() => { window.location.href = '/dashboard'; }, 1500);
+        } else {
+            const msg = data.message || '';
+            setProgress(20);
+            if (msg.toLowerCase().includes('mobile') || msg.toLowerCase().includes('user') || msg.toLowerCase().includes('found')) {
+                showFieldErr('lMobile','lMobileErr','Yeh mobile registered nahi hai');
+            } else if (msg.toLowerCase().includes('password') || msg.toLowerCase().includes('incorrect') || msg.toLowerCase().includes('wrong')) {
+                showFieldErr('lPass','lPassErr','Password galat hai');
+            } else {
+                showFlash(msg || 'Mobile ya password galat hai', 'err');
+            }
+            btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login Karo';
+            btn.disabled = false;
+        }
+    } catch {
+        setProgress(20);
+        showFlash('Server se connect nahi ho pa raha', 'err');
+        btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Login Karo';
+        btn.disabled = false;
+    }
+}
+
+function showSignup() {
+    setProgress(20);
+    root.innerHTML = `
+        <div class="tab-row">
+            <button class="tab-btn" onclick="showLogin()">Login</button>
+            <button class="tab-btn active">Signup</button>
+        </div>
+        <div class="screen-heading">Naya Account</div>
+        <div class="screen-sub">Kuch seconds mein join karo</div>
+        <div class="flash" id="flashMsg"></div>
+
+        <div class="field">
+            <label class="field-label">Poora Naam</label>
+            <div class="field-wrap">
+                <input type="text" id="sName" class="field-input" placeholder="Apna naam">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="field-err" id="sNameErr"></div>
+        </div>
+
+        <div class="field">
+            <label class="field-label">Email</label>
+            <div class="field-wrap">
+                <input type="email" id="sEmail" class="field-input" placeholder="name@email.com">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="field-err" id="sEmailErr"></div>
+        </div>
+
+        <div class="field">
+            <label class="field-label">Mobile Number</label>
+            <div class="field-wrap">
+                <input type="tel" id="sMobile" class="field-input" placeholder="10-digit number" maxlength="10">
+                <i class="fas fa-phone"></i>
+            </div>
+            <div class="field-err" id="sMobileErr"></div>
+        </div>
+
+        <div class="field">
+            <label class="field-label">Password</label>
+            <div class="field-wrap">
+                <input type="password" id="sPass" class="field-input" placeholder="Strong password banao">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="field-err" id="sPassErr"></div>
+            <div class="strength-bar"><div class="strength-fill" id="sFill"></div></div>
+            <div class="strength-label" id="sStrengthLabel">Password strength: —</div>
+        </div>
+
+        <div class="field">
+            <label class="field-label">Confirm Password</label>
+            <div class="field-wrap">
+                <input type="password" id="sCpass" class="field-input" placeholder="Wahi password dobara">
+                <i class="fas fa-lock"></i>
+            </div>
+            <div class="field-err" id="sCpassErr"></div>
+        </div>
+
+        <div class="check-row" id="termsRow">
+            <div class="check-box" id="termsBox" onclick="toggleTerms()"></div>
+            <span>
+                Main <a href="#">Terms &amp; Conditions</a> aur <a href="#">Privacy Policy</a> se agree karta/karti hoon
+            </span>
+        </div>
+        <div class="field-err" id="termsErr"></div>
+
+        <button class="btn-submit" id="signupBtn" onclick="handleSignup()">
+            <i class="fas fa-user-plus"></i> Account Banao
+        </button>
+        <div style="margin-top:16px;padding:14px;background:rgba(0,255,170,0.08);border:1px solid rgba(0,255,170,0.25);border-radius:10px;text-align:center;font-size:0.85rem;color:var(--ivory-dim);">
+            Registration ke liye <strong style="color:var(--ivory);">Contact with Owner</strong>:
+            <a href="https://wa.me/917564802573" target="_blank" rel="noopener noreferrer" class="wa-pulse" style="color:#00FFAA;font-weight:700;text-decoration:none;display:inline-block;margin-top:4px;">
+                <i class="fab fa-whatsapp"></i> +91 7564802573
+            </a>
+        </div>
+        <button onclick="showOptions()" style="width:100%;margin-top:12px;background:none;border:none;color:rgba(232,244,255,0.35);cursor:pointer;font-size:0.85rem;padding:10px;">
+            ← Wapas jaao
+        </button>`;
+
+    let termsChecked = false;
+    window.toggleTerms = function() {
+        termsChecked = !termsChecked;
+        document.getElementById('termsBox').classList.toggle('checked', termsChecked);
+        if (termsChecked) document.getElementById('termsErr').classList.remove('show');
+        updateSignupProgress();
+    };
+
+    const fields = {
+        sName: 'sNameErr', sEmail: 'sEmailErr',
+        sMobile: 'sMobileErr', sPass: 'sPassErr', sCpass: 'sCpassErr'
+    };
+    Object.keys(fields).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => { clearFieldErr(id, fields[id]); updateSignupProgress(); });
+    });
+
+    const mob = document.getElementById('sMobile');
+    mob.addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g,'').slice(0,10);
+    });
+
+    const passEl = document.getElementById('sPass');
+    const sFill = document.getElementById('sFill');
+    const sLabel = document.getElementById('sStrengthLabel');
+    passEl.addEventListener('input', function() {
+        const pw = this.value;
+        if (!pw) { sFill.style.width = '0'; sFill.style.background = ''; sLabel.textContent = 'Password strength: —'; return; }
+        const errs = validatePassword(pw);
+        const score = 5 - errs.length;
+        if (score <= 2) {
+            sFill.style.width = '33%'; sFill.style.background = '#FF4D6D';
+            sLabel.textContent = 'Kamzor — ' + (errs[0] || '');
+        } else if (score <= 4) {
+            sFill.style.width = '66%'; sFill.style.background = '#FBBF24';
+            sLabel.textContent = 'Theek hai — ' + (errs[0] || 'almost!');
+        } else {
+            sFill.style.width = '100%'; sFill.style.background = '#00D68F';
+            sLabel.textContent = 'Mazboot ✓';
+        }
+        updateSignupProgress();
+    });
+
+    function updateSignupProgress() {
+        const n = document.getElementById('sName').value.trim().length > 0;
+        const e = isValidEmail(document.getElementById('sEmail').value);
+        const m = document.getElementById('sMobile').value.length === 10;
+        const p = validatePassword(document.getElementById('sPass').value).length === 0;
+        const cp = document.getElementById('sCpass').value === document.getElementById('sPass').value && document.getElementById('sCpass').value.length > 0;
+        const filled = [n,e,m,p,cp,termsChecked].filter(Boolean).length;
+        setProgress(20 + Math.round(filled * 13.3));
+    }
+
+    setTimeout(() => document.getElementById('sName').focus(), 100);
+}
+
+async function handleSignup() {
+    clearAll();
+    let err = false;
+
+    const name  = document.getElementById('sName');
+    const email = document.getElementById('sEmail');
+    const mob   = document.getElementById('sMobile');
+    const pass  = document.getElementById('sPass');
+    const cpass = document.getElementById('sCpass');
+    const termsBox = document.getElementById('termsBox');
+    const termsChecked = termsBox.classList.contains('checked');
+
+    if (!name.value.trim()) {
+        showFieldErr('sName','sNameErr','Naam dalna zaroori hai');
+        if (!err) { name.focus(); err = true; }
+    }
+    if (!email.value.trim()) {
+        showFieldErr('sEmail','sEmailErr','Email dalna zaroori hai');
+        if (!err) { email.focus(); err = true; }
+    } else if (!isValidEmail(email.value.trim())) {
+        showFieldErr('sEmail','sEmailErr','Email format galat hai (jaise: name@gmail.com)');
+        if (!err) { email.focus(); err = true; }
+    }
+    if (!mob.value || mob.value.length !== 10) {
+        showFieldErr('sMobile','sMobileErr','10 digit ka mobile number chahiye');
+        if (!err) { mob.focus(); err = true; }
+    }
+    if (!pass.value) {
+        showFieldErr('sPass','sPassErr','Password dalna zaroori hai');
+        if (!err) { pass.focus(); err = true; }
+    } else {
+        const pwErrs = validatePassword(pass.value);
+        if (pwErrs.length > 0) {
+            showFieldErr('sPass','sPassErr','Chahiye: ' + pwErrs.join(', '));
+            if (!err) { pass.focus(); err = true; }
+        }
+    }
+    if (!cpass.value) {
+        showFieldErr('sCpass','sCpassErr','Password dobara dalo');
+        if (!err) { cpass.focus(); err = true; }
+    } else if (pass.value !== cpass.value) {
+        showFieldErr('sCpass','sCpassErr','Dono passwords match nahi kar rahe');
+        if (!err) { cpass.focus(); err = true; }
+    }
+    if (!termsChecked) {
+        const te = document.getElementById('termsErr');
+        te.textContent = '↑ Terms accept karna zaroori hai';
+        te.classList.add('show');
+        err = true;
+    }
+    if (err) return;
+
+    const btn = document.getElementById('signupBtn');
+    btn.innerHTML = '<div class="spin"></div> Account ban raha hai...';
+    btn.disabled = true;
+    setProgress(80);
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/login/signup`, {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Accept':'application/json'},
+            body: JSON.stringify({ name: name.value.trim(), email: email.value.trim(), mobile: mob.value, password: pass.value })
+        });
+        const data = await res.json();
+        const savedMobile = mob.value;
+
+        if (data.success) {
+            localStorage.setItem('rh_user', JSON.stringify(data.user || {}));
+            setProgress(100);
+            showSuccessScreen('Account ban gaya! 🎉', data.message || 'Ab login karo apne account mein.');
+            setTimeout(() => {
+                showLogin();
+                const lm = document.getElementById('lMobile');
+                if (lm) lm.value = savedMobile;
+            }, 2200);
+        } else {
+            const msg = data.message || '';
+            setProgress(40);
+            if (msg.toLowerCase().includes('email')) showFieldErr('sEmail','sEmailErr', msg);
+            else if (msg.toLowerCase().includes('mobile') || msg.toLowerCase().includes('number')) showFieldErr('sMobile','sMobileErr', msg);
+            else if (msg.toLowerCase().includes('password')) showFieldErr('sPass','sPassErr', msg);
+            else if (msg.toLowerCase().includes('name')) showFieldErr('sName','sNameErr', msg);
+            else showFlash(msg || 'Signup fail ho gaya, dobara try karo', 'err');
+            btn.innerHTML = '<i class="fas fa-user-plus"></i> Account Banao';
+            btn.disabled = false;
+        }
+    } catch {
+        setProgress(40);
+        showFlash('Server se connect nahi ho pa raha. Internet check karo.', 'err');
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Account Banao';
+        btn.disabled = false;
+    }
+}
+
+function showSuccessScreen(heading, sub) {
+    root.innerHTML = `
+        <div class="success-screen">
+            <div class="success-ring">✓</div>
+            <h3>${heading}</h3>
+            <p style="margin-top:8px;">${sub}</p>
+        </div>`;
+}
+
+document.addEventListener('keypress', e => {
+    if (e.key !== 'Enter') return;
+    if (document.getElementById('sName')) handleSignup();
+    else if (document.getElementById('lMobile')) handleLogin();
+});
+</script>
+</body>
+</html>

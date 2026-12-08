@@ -1,0 +1,34 @@
+[
+  {
+    "id": "LOG-1796711204734",
+    "actor": "RATHORE",
+    "action": "ADMIN_LOGIN_SUCCESS",
+    "details": "Authenticated via Telegram OTP",
+    "ip": "::1",
+    "timestamp": "2026-12-08T06:26:44.734Z"
+  },
+  {
+    "id": "LOG-1796711191004",
+    "actor": "RATHORE",
+    "action": "ADMIN_OTP_SENT",
+    "details": "Location: Localhost / Private Network",
+    "ip": "::1",
+    "timestamp": "2026-12-08T06:26:31.004Z"
+  },
+  {
+    "id": "LOG-1796711190606",
+    "actor": "RATHORE",
+    "action": "ADMIN_OTP_SENT",
+    "details": "Location: Localhost / Private Network",
+    "ip": "::1",
+    "timestamp": "2026-12-08T06:26:30.606Z"
+  },
+  {
+    "id": "LOG-1796711186398",
+    "actor": "0000000000",
+    "action": "ADMIN_LOGIN_FAILED",
+    "details": "Invalid credentials",
+    "ip": "::1",
+    "timestamp": "2026-12-08T06:26:26.398Z"
+  }
+]

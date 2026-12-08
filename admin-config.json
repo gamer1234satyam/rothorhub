@@ -1,0 +1,13 @@
+{
+  "username": "RATHORE",
+  "passwordHash": "a3838f2202829e3a3d25098c2e790562:152f360911d9060af5df5651b948952617d5fc6e8d1fcc0b1501c6ead209776f3b5ea52d2a7ba7b95233d6695fba1da623ae4950d01b764a899c287fcc143553",
+  "prices": {
+    "resend": 3,
+    "examWithoutPhoto": 4,
+    "examWithPhoto": 3,
+    "numberInfo": 3,
+    "vehicleInfo": 4
+  },
+  "numberInfoApiUrl": "https://api.darknetwork.site/index.php?api=LEAK_osint&key=key_edfc7046f0cd96114c051249cfdb22a0&search={search}",
+  "vehicleInfoApiUrl": "https://api.darknetwork.site/index.php?api=vehicle_info&key=key_vehicle_info16c7b78143472fe0f444c4c00201dbad&q={q}"
+}

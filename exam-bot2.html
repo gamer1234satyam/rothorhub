@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RATHORE HUB — Without Photo LL Exam Bot</title>
+    <link rel="icon" type="image/jpeg" href="./logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg: #050214;
+            --glass: rgba(255, 255, 255, 0.07);
+            --border: rgba(0, 229, 255, 0.25);
+            --cyan: #00E5FF;
+            --mint: #00FFAA;
+            --ivory: #E8F4FF;
+            --dim: rgba(232, 244, 255, 0.65);
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.2), transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.28), transparent 45%),
+                        var(--bg);
+            color: var(--ivory);
+            min-height: 100vh;
+        }
+        header {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 1.5rem;
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 1rem; color: var(--cyan); text-decoration: none; }
+        .logo img { width: 34px; height: 34px; border-radius: 8px; object-fit: cover; border: 1px solid var(--cyan); }
+        .back-btn { padding: 6px 14px; border-radius: 999px; background: var(--glass); border: 1px solid var(--border); color: var(--ivory); text-decoration: none; font-size: 0.8rem; font-weight: 700; }
+        .layout { max-width: 720px; margin: 0 auto; padding: 2rem 1.2rem; }
+        .tabs { display: flex; background: var(--glass); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-bottom: 1.5rem; gap: 6px; backdrop-filter: blur(18px); }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: transparent; border-radius: 10px; font-weight: 700; color: var(--dim); cursor: pointer; transition: 0.2s; }
+        .tab-btn.active { background: linear-gradient(90deg, var(--cyan), var(--mint)); color: #050214; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card {
+            background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
+            backdrop-filter: blur(26px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 20px;
+            padding: 1.8rem;
+            box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+        }
+        .form-top-warn {
+            background: rgba(250, 204, 21, 0.12);
+            border: 1px solid rgba(250, 204, 21, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.84rem;
+            color: #fde047;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+        .form-group { margin-bottom: 1.1rem; }
+        label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--cyan); margin-bottom: 6px; text-transform: uppercase; }
+        input, select {
+            width: 100%; padding: 12px 14px; border-radius: 12px;
+            border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+            color: var(--ivory); font-size: 0.95rem; outline: none;
+        }
+        select option { background: #0d0025; color: #fff; }
+        .btn-primary {
+            width: 100%; padding: 13px; border: none; border-radius: 12px;
+            background: linear-gradient(90deg, var(--cyan), var(--mint));
+            color: #050214; font-weight: 800; font-size: 1rem; cursor: pointer;
+        }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-sm { width: auto; padding: 6px 12px; font-size: 0.78rem; margin-top: 8px; }
+        .result-box { margin-top: 1.2rem; padding: 14px; border-radius: 12px; display: none; font-size: 0.9rem; }
+        .result-error { background: rgba(255,77,109,0.16); border: 1px solid rgba(255,77,109,0.4); color: #ff8fa3; }
+        .result-success { background: rgba(0,255,170,0.14); border: 1px solid rgba(0,255,170,0.4); color: var(--mint); }
+        .history-item {
+            background: var(--glass); border: 1px solid var(--border); border-radius: 14px;
+            padding: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 12px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="/dashboard" class="logo"><img src="./logo.jpg" alt="RH"> WITHOUT PHOTO LL EXAM</a>
+    <a href="/dashboard" class="back-btn">← Dashboard</a>
+</header>
+
+<div class="layout">
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('form')">🆕 New Task</button>
+        <button class="tab-btn" onclick="switchTab('history')">📋 My Tasks</button>
+    </div>
+
+    <div class="tab-content active" id="tab-form">
+        <div class="card">
+            <div class="form-top-warn">
+                ⚠️ <b>याद रखें:</b> अगर बिना फोटो यहाँ एक बार Face Not Match आता है, तो पुराने option से फोटो लगाकर करें।
+            </div>
+            <div id="alertBox" class="result-box result-error"></div>
+            <div id="successBox" class="result-box result-success"></div>
+
+            <div class="form-group">
+                <label>Task Type चुनें</label>
+                <select id="taskType" onchange="toggleExamFields()">
+                    <option value="resend">Resend Password (₹1)</option>
+                    <option value="exam">Exam Pass (₹30)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Application Number</label>
+                <input type="text" id="appNumber" placeholder="Enter Application No" maxlength="15" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            </div>
+            <div id="examFields" style="display:none">
+                <div class="form-group">
+                    <label>Date of Birth (DD-MM-YYYY)</label>
+                    <input type="text" id="dob" placeholder="DD-MM-YYYY">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="text" id="password" placeholder="Enter Password" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label>PIN (Optional)</label>
+                    <input type="text" id="pin" placeholder="Enter PIN">
+                </div>
+            </div>
+            <button class="btn-primary" id="submitBtn" onclick="submitTask()">🚀 Submit Task</button>
+        </div>
+    </div>
+
+    <div class="tab-content" id="tab-history">
+        <div id="historyList">Loading...</div>
+    </div>
+</div>
+
+<script>
+const BASE = '/exam-bot2';
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', (tab === 'form' && i === 0) || (tab === 'history' && i === 1)));
+    document.querySelectorAll('.tab-content').forEach((c, i) => c.classList.toggle('active', (tab === 'form' && i === 0) || (tab === 'history' && i === 1)));
+    if (tab === 'history') loadHistory();
+}
+function toggleExamFields() {
+    document.getElementById('examFields').style.display = document.getElementById('taskType').value === 'exam' ? 'block' : 'none';
+}
+async function submitTask() {
+    const type = document.getElementById('taskType').value;
+    const applicationNumber = document.getElementById('appNumber').value.trim();
+    const alertBox = document.getElementById('alertBox');
+    const successBox = document.getElementById('successBox');
+    alertBox.style.display = 'none'; successBox.style.display = 'none';
+
+    const body = { applicationNumber, type };
+    if (type === 'exam') {
+        body.dob = document.getElementById('dob').value.trim();
+        body.password = document.getElementById('password').value.trim();
+        body.pin = document.getElementById('pin').value.trim() || undefined;
+    }
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true; btn.textContent = type === 'exam' ? 'Fetching photo... (up to 2 min)' : 'Processing...';
+    try {
+        const res = await fetch(BASE + '/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json();
+        if (data.success) {
+            successBox.textContent = data.message || '✅ Task Created!';
+            successBox.style.display = 'block';
+        } else {
+            alertBox.textContent = '❌ ' + (data.error || 'Error');
+            alertBox.style.display = 'block';
+        }
+    } catch (e) {
+        alertBox.textContent = '❌ Network Error: ' + e.message;
+        alertBox.style.display = 'block';
+    } finally {
+        btn.disabled = false; btn.textContent = '🚀 Submit Task';
+    }
+}
+async function loadHistory() {
+    const list = document.getElementById('historyList');
+    const res = await fetch(BASE + '/list');
+    const data = await res.json();
+    if (!data.tasks || !data.tasks.length) {
+        list.innerHTML = '<div class="card" style="text-align:center;color:var(--dim);">Abhi koi task nahi hai</div>';
+        return;
+    }
+    list.innerHTML = data.tasks.map(t => `
+        <div class="history-item">
+            <div>
+                <div style="font-weight:800;">${t.application_number}</div>
+                <div style="font-size:0.8rem;color:var(--cyan);">${t.type.toUpperCase()} | ₹${t.amount_deducted}</div>
+                <div style="font-size:0.75rem;color:var(--dim);">${t.result_message || ''}</div>
+                <div style="font-size:0.72rem;color:var(--dim);">${t.created_at}</div>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-weight:800;text-transform:uppercase;font-size:0.8rem;color:var(--mint);">${t.status}</div>
+                <button class="btn-primary btn-sm" onclick="refreshTask('${t.id}')">🔄 Check</button>
+                ${t.showDownload ? `<a href="${BASE}/screenshot/${t.id}" target="_blank" class="btn-primary btn-sm" style="display:inline-block;text-decoration:none;">📥 Screenshot</a>` : ''}
+            </div>
+        </div>
+    `).join('');
+}
+async function refreshTask(id) {
+    await fetch(BASE + '/refresh/' + id, { method: 'POST' });
+    loadHistory();
+}
+</script>
+</body>
+</html>
